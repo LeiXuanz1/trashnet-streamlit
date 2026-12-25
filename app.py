@@ -3,7 +3,7 @@ import streamlit as st
 from src import tampilan as t
 from src.kueri import LATIHAN, MODEL, NAMA, PUTARAN, ROOT
 
-CODE_OCEAN_URL = ""
+CODE_OCEAN_URL = "https://doi.org/10.24433/CO.5044491.v1"
 
 st.set_page_config(page_title="LiniPilah: klasifikasi sampah TrashNet", page_icon=str(ROOT / "aset" / "ikon.svg"), layout="wide")
 t.gaya()
