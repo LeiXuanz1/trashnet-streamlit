@@ -1,12 +1,43 @@
 [theme]
 base = "light"
-primaryColor = "#2E7D5B"
+primaryColor = "#1F5F56"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F2F6F3"
-textColor = "#1F2A24"
+secondaryBackgroundColor = "#E6EFEC"
+textColor = "#17302C"
+linkColor = "#1F5F56"
+borderColor = "#C3D0CC"
+font = "Overpass, sans-serif"
+headingFont = "Overpass, sans-serif"
+headingFontSizes = ["2.7rem", "2rem", "1.55rem", "1.3rem", "1.1rem", "1rem"]
+headingFontWeights = [900, 900, 900, 700, 700, 700]
+baseRadius = "small"
+showWidgetBorder = true
+metricValueFontSize = "1.75rem"
+paddingTop = "0rem"
+paddingBottom = "0rem"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#E6EFEC"
+
+[[theme.fontFaces]]
+family = "Overpass"
+url = "app/static/Overpass-400.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Overpass"
+url = "app/static/Overpass-700.woff2"
+weight = 700
+
+[[theme.fontFaces]]
+family = "Overpass"
+url = "app/static/Overpass-900.woff2"
+weight = 900
 
 [server]
 maxUploadSize = 20
+enableStaticServing = true
 
 [browser]
 gatherUsageStats = false

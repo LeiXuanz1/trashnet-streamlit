@@ -20,15 +20,31 @@ Preprocessing is identical to training: OpenCV bilinear resize to 224 × 224 and
 normalization. The model was trained on single objects photographed on a white background,
 so cluttered photos or objects outside the six classes can be misclassified.
 
-## Run locally
+## Files
+
+| Path | Content |
+|---|---|
+| `app.py` | entry point: page menu, filters, header, background scene, footer |
+| `halaman/` | one file per page: classification, sorting line, wrong photos, swapped pairs, 60 runs, training photos, data |
+| `src/kueri.py`, `src/gambar.py` | data layer and server-side picture renderer (no Streamlit import) |
+| `src/tampilan.py`, `aset/gaya.css` | shared interface parts and stylesheet |
+| `src/model.py` | Enhanced ResNet-50 architecture (PyTorch only) |
+| `data/tebakan.parquet` | predictions of the 60 trained models on the 379 test images |
+| `aset/`, `static/` | pictures, fonts, background scene, and test photos |
+| `.github/` | optional job that opens the deployed app every six hours |
+| `models/s2a_m3_seed2.pt` | trained weights (state_dict) |
+| `samples/` | eight TrashNet test images |
+| `requirements.txt` | dependencies (CPU PyTorch) |
+| `PANDUAN_DEPLOY.md` | deployment guide (Indonesian) |
+
+## Run locally (Python 3.12)
 
 ```bash
+python -m venv .venv
+# Windows: .venv\Scripts\Activate.ps1   macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
-
-Put the trained checkpoint at `models/s2a_m3_seed2.pt`, or set `MODEL_URL` in `app.py`
-(or in Streamlit secrets) to a direct download link.
 
 The sample images in `samples/` are from the TrashNet test split (Thung and Yang,
 https://github.com/garythung/trashnet, MIT License).

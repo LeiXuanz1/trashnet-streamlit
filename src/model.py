@@ -1,13 +1,3 @@
-"""Enhanced ResNet-50 (Li et al., 2025) as used in the study, without a torchvision dependency.
-
-The layer names match torchvision's ResNet-50, so the checkpoint trained in the study
-(state_dict of Model 3, Scenario 2a) loads directly.
-
-Changes from ResNet-50:
-  - conv1 is a redundancy-weighted feature fusion module (7x7, 5x5, 3x3 branches, stride 2;
-    F1 = C7, F2 = C5 - C7, F3 = C3 - C5; Concat[aF1, bF2, gF3], a + b + g = 1 by softmax);
-  - the 3x3 convolution of every bottleneck is a depthwise separable convolution.
-"""
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -24,7 +14,7 @@ class RedundancyWeightedFusion(nn.Module):
         self.logits = nn.Parameter(torch.zeros(3))
 
     def weights(self):
-        return F.softmax(self.logits, dim=0)  # alpha, beta, gamma
+        return F.softmax(self.logits, dim=0)
 
     def forward(self, x):
         c7, c5, c3 = self.b7(x), self.b5(x), self.b3(x)
